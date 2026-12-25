@@ -1,0 +1,16 @@
+services:
+  birthday-claw:
+    build: .
+    container_name: birthday-claw-3d
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      # 生产环境默认禁用 demo 体验账号；如确需开启，取消下一行注释：
+      # - ENABLE_DEMO_USER=1
+      # 如需通过环境变量固定站长密码，取消下一行注释：
+      # - ADMIN_PASSWORD=你的密码
+    volumes:
+      - ./data:/app/data
